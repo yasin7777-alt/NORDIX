@@ -266,7 +266,9 @@ export function FridgeModel(){
     const doorHandle=rounded(.42,.10,.095,-.43,2.36,.89,steel,.04);
     const frontBadge=rounded(.38,.045,.025,0,3.14,.87,mat(0x9a8652,.6,.35),.013);
     const handleMounts=[-.58,-.29].map(x=>rounded(.095,.13,.10,x,2.36,.86,steel,.025));
-    const doorParts=[door,gasket,doorHandle,frontBadge,...handleMounts];
+    // Lower front plinth closes the exposed cavity while remaining removable in cutaway mode.
+    const frontPlinth=rounded(1.50,.56,.10,0,.32,.675,shellColor,.035);
+    const doorParts=[door,gasket,doorHandle,frontBadge,...handleMounts,frontPlinth];
     // Subtle pressed trim on the front and two cabinet hinges.
     doorParts.push(rounded(1.54,.018,.018,0,2.80,.862,trim,.008));
     for(const y of [1.0,3.08]){
